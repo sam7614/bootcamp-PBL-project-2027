@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 첨단인재 부트캠프 문제해결형 설명회 포털</title>
+  <style>
+    :root {
+      --navy: #0f2544;
+      --navy-light: #1a365d;
+      --navy-dark: #09172b;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #e6f7f5;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 6px rgba(15, 37, 68, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 37, 68, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 37, 68, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Main Tabs */
+    .main-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+
+    .nav-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 37, 68, 0.2);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #133b5c 100%);
+      color: #ffffff;
+      padding: 48px 0 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.28) 0%, rgba(13, 148, 136, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #99f6e4;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: clamp(0.96rem, 1.5vw, 1.12rem);
+      color: #cbd5e1;
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: #99f6e4;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .kpi-desc {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* Main Content Sections */
+    .main-content {
+      padding: 36px 0 64px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title .accent-bar {
+      width: 5px;
+      height: 22px;
+      border-radius: 99px;
+      background: var(--teal);
+      display: inline-block;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Cards Grid (Menu 1) */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .doc-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .doc-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      margin-bottom: 12px;
+    }
+
+    .doc-badge.navy {
+      background: #e8eef6;
+      color: var(--navy);
+    }
+
+    .doc-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .doc-summary-list {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.87rem;
+      color: #334155;
+    }
+
+    .doc-summary-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 8px;
+    }
+
+    .doc-summary-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: var(--navy);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Menu 2: Standard Problem Statement */
+    .download-banner {
+      background: linear-gradient(120deg, var(--navy) 0%, #163a63 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .download-banner h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .download-banner p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .sub-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-tab:hover {
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+
+    .sub-tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .sub-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sub-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .guide-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      background: #f8fafc;
+    }
+
+    .guide-box h4 {
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .example-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .example-table th,
+    .example-table td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .example-table th {
+      width: 180px;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+
+    /* Menu 3: Video & Slides */
+    .video-card {
+      background: linear-gradient(135deg, #09172b 0%, #0f2544 65%, #124658 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 32px;
+    }
+
+    .video-thumb {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .play-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .video-thumb:hover .play-circle {
+      transform: scale(1.06);
+    }
+
+    .video-info h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .video-info p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .video-url-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #99f6e4;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      word-break: break-all;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Slide Viewer */
+    .slide-viewer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .slide-toolbar {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .slide-counter {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    .slide-stage {
+      min-height: 360px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .slide-stage.cover {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 70%, #114b5f 100%);
+      color: #ffffff;
+      text-align: left;
+    }
+
+    .slide-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .slide-stage.cover .slide-eyebrow {
+      color: #5eead4;
+    }
+
+    .slide-heading {
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .slide-stage.cover .slide-heading {
+      color: #ffffff;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+    }
+
+    .slide-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .slide-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .slide-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .slide-box h4 {
+      color: var(--navy);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .slide-box p {
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    /* Budget Bar */
+    .budget-bar-wrap {
+      margin: 14px 0 18px;
+    }
+
+    .budget-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .budget-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 6px;
+    }
+
+    .budget-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+    }
+
+    /* Slide Nav Dots / TOC */
+    .slide-toc {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .toc-btn {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toc-btn:hover {
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+
+    .toc-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .timeline-step {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+
+    .timeline-step.navy-top {
+      border-top-color: var(--navy);
+    }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 23, 43, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .modal-close {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      color: #334155;
+      white-space: pre-line;
+      line-height: 1.7;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .kpi-grid,
+      .budget-legend,
+      .timeline,
+      .slide-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .doc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .video-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .kpi-grid,
+      .doc-grid,
+      .guide-grid,
+      .slide-grid-3,
+      .slide-grid-4,
+      .budget-legend,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+      .slide-stage {
+        padding: 24px 20px;
+      }
+      .example-table th {
+        width: 110px;
+      }
+      .main-nav {
+        width: 100%;
+      }
+      .nav-tab {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.84rem;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">2027 첨단인재 부트캠프 문제해결형</div>
+          <div class="brand-sub">교육부 · 한국산업기술진흥원(KIAT) 설명회 포털</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <button class="nav-tab active" data-tab="docs" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          KIAT 사업 문서
+        </button>
+        <button class="nav-tab" data-tab="standard" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="12" y2="17"/></svg>
+          표준문제기술서 양식
+        </button>
+        <button class="nav-tab" data-tab="media" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          설명회 영상 및 슬라이드
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        2026.12. | 교육부 · KIAT 통합 설명회 공식 안내
+      </div>
+      <h1>2027년 첨단산업 인재양성 부트캠프(문제해결형) 설명회</h1>
+      <p>현장의 문제를 대학생의 첫 경력으로, 대학생의 역량을 현장의 성과로</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">지원 기간</div>
+          <div class="kpi-value">'27.3. ~ '28.2. (1년)</div>
+          <div class="kpi-desc">1학기 대학주도형 · 2학기 기업/기관주도형</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">지원 규모</div>
+          <div class="kpi-value">사업단당 9억 원</div>
+          <div class="kpi-desc">총 100개 사업단 · 총 1,400억 원</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">운영 규모</div>
+          <div class="kpi-value">연간 50팀 이상</div>
+          <div class="kpi-desc">팀당 4~6인 (총 5,000팀 이상)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">본신청 마감</div>
+          <div class="kpi-value">'27.1.11.(월) 15:00</div>
+          <div class="kpi-desc">가신청 '26.12.17 ~ 12.24 15:00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- TAB 1: KIAT 사업 문서 -->
+      <section class="tab-panel active" id="panel-docs" aria-label="KIAT 사업 문서">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="accent-bar"></span>KIAT 사업 문서 다운로드</h2>
+            <p class="section-desc">공고문, 운영계획, 사업계획서 양식의 핵심 내용을 확인하고 요약 문서를 내려받을 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="doc-grid">
+          <!-- Doc 1 -->
+          <article class="doc-card">
+            <div>
+              <span class="doc-badge navy">교육부 공고 제2026-453호</span>
+              <h3 class="doc-title">2027년 첨단산업 인재양성 부트캠프(문제해결형) 사업 공고</h3>
+              <ul class="doc-summary-list">
+                <li><strong>지원대상:</strong> 대학·산업대학·교육대학·전문대학(단독형 1개 대학 / 연합형 2개 이상 대학)</li>
+                <li><strong>접수일정:</strong> 가신청('26.12.17 ~ 12.24 15:00), 본신청('27.1.6 ~ 1.11 15:00), K-pass 접수</li>
+                <li><strong>선정절차:</strong> 서면 검토 및 발표평가 후 '27.2월 중 최종 선정</li>
+              </ul>
+            </div>
+            <div class="doc-actions">
+              <button class="btn btn-primary" type="button" onclick="downloadDoc('notice')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                다운로드
+              </button>
+              <button class="btn btn-outline" type="button" onclick="openModal('notice')">핵심 요약 보기</button>
+            </div>
+          </article>
+
+          <!-- Doc 2 -->
+          <article class="doc-card">
+            <div>
+              <span class="doc-badge">[붙임1] 사업 운영계획</span>
+              <h3 class="doc-title">2027년 첨단산업 인재양성 부트캠프(문제해결형) 사업 운영계획</h3>
+              <ul class="doc-summary-list">
+                <li><strong>학기 운영:</strong> 1학기 대학주도형(3~6월, 학점인정 권장) / 2학기 기업·기관주도형(9~12월, 15주 정규교과, 학점인정 필수)</li>
+                <li><strong>9억 원 배분:</strong> 교과운영 5억 / 학생팀 활동 2.5억(팀당 최대 500만 원) / 멘토링 1억(팀당 최대 200만 원) / 발굴·검증 0.5억</li>
+                <li><strong>포상 규모:</strong> 대상 1억 원(1팀), 금상 5천만 원(10팀), 은상 3천만 원(30팀) 등</li>
+              </ul>
+            </div>
+            <div class="doc-actions">
+              <button class="btn btn-primary" type="button" onclick="downloadDoc('plan')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                다운로드
+              </button>
+              <button class="btn btn-outline" type="button" onclick="openModal('plan')">핵심 요약 보기</button>
+            </div>
+          </article>
+
+          <!-- Doc 3 -->
+          <article class="doc-card">
+            <div>
+              <span class="doc-badge navy">[붙임3] 사업계획서 양식</span>
+              <h3 class="doc-title">문제해결형 첨단산업 인재양성 부트캠프 사업계획서 양식</h3>
+              <ul class="doc-summary-list">
+                <li><strong>필수 포함:</strong> 사업단 조직도, 참여기관 협약서, 기관별 업무분장, 교육 인프라 확보계획</li>
+                <li><strong>문제 제시:</strong> 사업단당 최소 12개 문제 작성 필요(목표 문제 수의 1.2배 이상 발굴 권장)</li>
+                <li><strong>유의사항:</strong> 문제해결형 내 대학별 1개 사업단만 지원 가능(단독·연합 중복 불가)</li>
+              </ul>
+            </div>
+            <div class="doc-actions">
+              <button class="btn btn-primary" type="button" onclick="downloadDoc('form')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                다운로드
+              </button>
+              <button class="btn btn-outline" type="button" onclick="openModal('form')">핵심 요약 보기</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: 표준문제기술서 양식 -->
+      <section class="tab-panel" id="panel-standard" aria-label="표준문제기술서 양식">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="accent-bar"></span>표준문제기술서(예시) 양식</h2>
+            <p class="section-desc">기업·기관과 함께 발굴한 현장 문제를 체계적으로 구조화하기 위한 작성 가이드와 4종의 분야별 예시입니다.</p>
+          </div>
+        </div>
+
+        <div class="download-banner">
+          <div>
+            <h3>표준문제기술서(예시) 양식 파일 다운로드</h3>
+            <p>기본정보, 세부내용(현황·정의·해결), 유의사항, 실증 사항과 작성 예시가 포함된 텍스트(.txt) 양식을 바로 내려받을 수 있습니다.</p>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="downloadDoc('standard')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            표준문제기술서(예시) 다운로드
+          </button>
+        </div>
+
+        <div class="sub-tabs" role="tablist">
+          <button class="sub-tab active" data-subtab="guide" type="button">양식 구성 가이드</button>
+          <button class="sub-tab" data-subtab="ex1" type="button">예시 1 · 반도체 신입 적응</button>
+          <button class="sub-tab" data-subtab="ex2" type="button">예시 2 · ADC 연구인프라</button>
+          <button class="sub-tab" data-subtab="ex3" type="button">예시 3 · 웨이퍼 미세결함 AI</button>
+          <button class="sub-tab" data-subtab="ex4" type="button">예시 4 · 지역 관광 상생</button>
+        </div>
+
+        <!-- Subtab 1: Guide -->
+        <div class="sub-panel active" id="sub-guide">
+          <h3 style="color: var(--navy); font-size: 1.12rem; margin-bottom: 6px;">표준문제기술서 4단계 구성 가이드</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">* 본 예시는 참고용이며, 반드시 동일 형식을 따를 필요는 없으나 동일 예시의 그대로 제출은 불가합니다.</p>
+          <div class="guide-grid">
+            <div class="guide-box">
+              <h4><span class="guide-num">1</span> 기본정보</h4>
+              <p><strong>(1) 문제 개요:</strong> 문제명, 주요 키워드, 문제분야, 관련 전공, 요구역량, 문제속성, 후속실증 필요성 및 실증대상/방법</p>
+              <p style="margin-top:6px;"><strong>(2) 출제자·지원자 정보:</strong> 성명, 소속기관, 직위, 경력, 참여범위, 출제자 지원사항(데이터·현장방문·멘토·장비 등 최소 1개 이상)</p>
+            </div>
+            <div class="guide-box">
+              <h4><span class="guide-num">2</span> 세부내용</h4>
+              <p><strong>(1) 문제 현황:</strong> 현상, 발생배경 및 원인, 영향 및 중요성, 대응현황 및 한계, 객관적 증거</p>
+              <p style="margin-top:6px;"><strong>(2) 문제 정의:</strong> 핵심문제(쟁점), 주요 이해관계자, 복합요소, 제외사항</p>
+              <p style="margin-top:6px;"><strong>(3) 문제 해결:</strong> 최종목표, 세부지표, 현재수준·목표수준, 측정방법, 수행 전제</p>
+            </div>
+            <div class="guide-box">
+              <h4><span class="guide-num">3</span> 유의사항</h4>
+              <p>보안·기밀(익명화 및 외부 공개 제한), 개인정보 비식별 처리, 지식재산권 사전 협의, 현장 안전수칙, 연구·데이터 윤리, 관련 법·제도 확인</p>
+            </div>
+            <div class="guide-box">
+              <h4><span class="guide-num">4</span> 실증 사항 (필요시 작성)</h4>
+              <p>실증 필요성, 목표·주체·대상·방법, 추진 절차(기준치 조사 → 시범 적용 → 비교·보완), 기간·성과물, 필요 데이터·예산·공간·인력 조건</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab 2: Example 1 -->
+        <div class="sub-panel" id="sub-ex1">
+          <span class="tag">반도체·소부장</span><span class="tag">교육·온보딩</span><span class="tag">마이크로러닝</span>
+          <h3 style="color: var(--navy); font-size: 1.15rem; margin: 6px 0;">예시 1. 반도체 중소기업 신입 엔지니어의 초기 현장 적응 지연</h3>
+          <table class="example-table">
+            <tr><th>문제 현상</th><td>반도체 소재·부품·장비 중소기업에서 신입 엔지니어의 초기 현장 적응에 장기간이 소요되고 선임 동행(OJT)에 의존하여 교육 내용·숙련 수준 편차가 발생</td></tr>
+            <tr><th>발생 배경 및 원인</th><td>교육 전담 인력 및 콘텐츠 제작 역량 부족, 직무 분석 기반 온보딩·평가 기준 부재, 현장 일정으로 장시간 집합교육 곤란</td></tr>
+            <tr><th>핵심 문제 (쟁점)</th><td>① 직무 분석을 통한 핵심 과업과 초기 어려움 규명<br>② 5~10분 단위 학습이 가능한 마이크로러닝 과정 설계 및 핵심 모듈 개발<br>③ 파일럿 효과 검증 및 회원사 공동 활용 운영 모델 도출</td></tr>
+            <tr><th>이해관계자</th><td>신입 엔지니어, 선임 엔지니어(SME), 회원사 인사·교육 담당, 산업협회 인재개발 부서, 학생팀·지도교수</td></tr>
+            <tr><th>해결 목표</th><td>직무 지식 습득(사전·사후 평가 점수 향상), 학습 활용성(이수율·현업 적용 의향), 내용 정확성(전문가 검토), 도입 가능성(공동 활용 조건 제시)</td></tr>
+          </table>
+        </div>
+
+        <!-- Subtab 3: Example 2 -->
+        <div class="sub-panel" id="sub-ex2">
+          <span class="tag">바이오</span><span class="tag">산업·기술·과학</span><span class="tag">종합설계형</span>
+          <h3 style="color: var(--navy); font-size: 1.15rem; margin: 6px 0;">예시 2. ADC 연구인프라의 기업 간 공동활용 및 운영 지속가능성 확보</h3>
+          <table class="example-table">
+            <tr><th>핵심 문제</th><td>① 수요·서비스 정의(이용자 유형별 수요 및 장비 도입 우선순위 설정)<br>② 공동활용 규칙(앵커기업·지역기업 간 이용 배분, 이용료, 정보 보호, 이해충돌 조정 절차)<br>③ 지속가능성·성과(사업 종료 후 3년간 운영 수지·재원 확보 방안, 성과지표 설계)</td></tr>
+            <tr><th>주요 이해관계자</th><td>앵커기업(우선 이용·보안 요구), ADC 개발 중소·중견기업(접근성·비용 완화), 링커·페이로드 소재기업, 인프라 운영기관(가동률·재정 관리), 지자체·중앙부처</td></tr>
+            <tr><th>요구 역량</th><td>통계·정량분석, 정책·제도분석, 비즈니스·사업화, 현장·사용자분석</td></tr>
+            <tr><th>유의 사항</th><td>기업별 시료·시험결과 익명화, 표준 시험법·교육자료 지식재산권 사전 협의, 국가연구개발사업 장비 운영 규정 확인</td></tr>
+          </table>
+        </div>
+
+        <!-- Subtab 4: Example 3 -->
+        <div class="sub-panel" id="sub-ex3">
+          <span class="tag">반도체</span><span class="tag">ICT·AI</span><span class="tag">영상처리</span>
+          <h3 style="color: var(--navy); font-size: 1.15rem; margin: 6px 0;">예시 3. 반도체 웨이퍼 미세결함 검출 AI 검사체계 개선</h3>
+          <table class="example-table">
+            <tr><th>핵심 문제</th><td>① 검출 정확도: 이미지 위치·밝기 차이에도 미세결함을 검출하고 과검출을 저감<br>② 결함 분류: 파티클·스크래치 등 결함 유형 구분 및 위치 표시<br>③ 검사 효율: 정확도를 유지하며 처리속도 향상 및 반복 검사 안정성 확보</td></tr>
+            <tr><th>주요 이해관계자</th><td>반도체 제조기업(품질 확보·검사시간 단축), 검사·계측장비 기업(성능·호환성·개발비), 대학·학생(데이터 분석·개선안 개발·성능평가)</td></tr>
+            <tr><th>제외 사항</th><td>실제 검사장비 구매·설치 및 생산라인 직접 연동, 비공개 핵심기술 확보, 양산환경 성능보증·상용제품 수준 개발</td></tr>
+            <tr><th>유의 사항</th><td>기업 제공 이미지 외부 공개 제한, 개발 SW 소유권 사전 협의, 실제 데이터와 가공·합성 데이터 구분 제시</td></tr>
+          </table>
+        </div>
+
+        <!-- Subtab 5: Example 4 -->
+        <div class="sub-panel" id="sub-ex4">
+          <span class="tag">지역·사회</span><span class="tag">문화·예술</span><span class="tag">실증연계</span>
+          <h3 style="color: var(--navy); font-size: 1.15rem; margin: 6px 0;">예시 4. 지역 관광객 체류시간 확대 및 생활권 상생 정책 설계</h3>
+          <table class="example-table">
+            <tr><th>실증 필요성</th><td>선정한 정책 대안의 실제 효과와 주민 수용성은 소규모 시범 운영을 통해 확인해야 하며, 체류시간 변화와 부작용 예측 근거 확보 필요</td></tr>
+            <tr><th>실증 내용</th><td>협력 지자체·관광기관과 대표 관광지–구도심 구간에서 실행 가능한 대안 1~2개를 소규모 시범 적용(체류시간·상권 분산 효과 및 주민 수용성 확인)</td></tr>
+            <tr><th>추진 절차</th><td>기준치 조사 → 시범 적용 → 유사 기간·구간 비교 및 외부요인 검토 → 보완안 제시 (종료 후 2~3개월 안)</td></tr>
+            <tr><th>필요 자원 및 조건</th><td>지자체 관광·교통 통계 및 이동·소비 데이터, 시범 운영 예산·공간·교통수단, 주민·상인 사전 협의와 동의 확보</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: 설명회 영상 및 슬라이드 -->
+      <section class="tab-panel" id="panel-media" aria-label="설명회 영상 및 슬라이드">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="accent-bar"></span>설명회 영상 및 슬라이드</h2>
+            <p class="section-desc">2027 문제해결형 첨단산업 인재양성 부트캠프 통합 설명회 영상 링크와 핵심 슬라이드 요약입니다.</p>
+          </div>
+        </div>
+
+        <!-- Video Card (No iframe) -->
+        <div class="video-card">
+          <div class="video-thumb" aria-label="설명회 영상 프리뷰 카드">
+            <div class="play-circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+            <span style="font-size: 0.78rem; color: #cbd5e1; font-weight: 700;">YouTube 공식 설명회 영상</span>
+          </div>
+          <div class="video-info">
+            <span class="doc-badge" style="background: rgba(13,148,136,0.28); color: #99f6e4;">설명회 다시보기</span>
+            <h3>2027 문제해결형 첨단산업 인재양성 부트캠프 설명회 영상</h3>
+            <p>사업 추진 배경, 1·2학기 운영 방식, 대학별 준비사항 및 선정평가 계획을 YouTube 공식 영상으로 확인하실 수 있습니다.</p>
+            <div class="video-url-box" id="yt-url-text">https://www.youtube.com/watch?v=e8aCiiWaUZY</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=e8aCiiWaUZY" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                YouTube에서 설명회 영상 보기
+              </a>
+              <button class="btn btn-light" type="button" onclick="copyVideoUrl()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                URL 복사
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Viewer -->
+        <div class="slide-viewer">
+          <div class="slide-toolbar">
+            <div class="slide-counter" id="slide-counter">1 / 7</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline" id="btn-prev" type="button" onclick="changeSlide(-1)">← 이전</button>
+              <button class="btn btn-navy" id="btn-next" type="button" onclick="changeSlide(1)">다음 →</button>
+            </div>
+          </div>
+
+          <div class="slide-stage" id="slide-stage">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="slide-toc" id="slide-toc" aria-label="슬라이드 목차">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">교육부 · 한국산업기술진흥원(KIAT)</div>
+        <div>2027년 첨단산업 인재양성 부트캠프(문제해결형) 설명회 안내 포털</div>
+      </div>
+      <div style="color: #94a3b8;">본 사이트의 다운로드 파일은 설명회 핵심 내용을 정리한 안내용 문서입니다.</div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">문서 핵심 요약</h3>
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="modal-download-btn" type="button">요약 문서 다운로드</button>
+        <button class="btn btn-outline" type="button" onclick="closeModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 문서 데이터 (다운로드용 txt 및 모달 요약)
+    const DOCS = {
+      notice: {
+        filename: "2027_첨단산업_인재양성_부트캠프_문제해결형_사업공고_요약.txt",
+        title: "(교육부 공고 제2026-453호) 2027년 첨단산업 인재양성 부트캠프(문제해결형) 사업 공고",
+        content: `[문서명] (교육부 공고 제2026-453호) 2027년 첨단산업 인재양성 부트캠프(문제해결형) 사업 공고
+
+1. 지원 대상
+- 대학·산업대학·교육대학·전문대학(고등교육법 제2조 제1호~제4호)
+- 단독형(1개 대학) 또는 연합형(2개 이상 대학) 중 1개 사업단으로 신청
+- 재정진단에 따른 경영위기대학 및 기관평가인증 미인증 대학 제외
+
+2. 접수 일정
+- 가신청: 2026. 12. 17. ~ 12. 24. 15:00
+- 본신청: 2027. 1. 6. ~ 1. 11. 15:00 (K-pass 접수)
+
+3. 선정 절차
+- 산·학·연 전문가 평가위원회 서면 검토 및 발표평가
+- 2027년 2월 중 최종 100개 사업단 선정 예정
+
+※ 본 파일은 설명회 핵심 내용을 정리한 안내용 문서입니다.`
+      },
+      plan: {
+        filename: "붙임1_2027년_첨단산업_인재양성_부트캠프_문제해결형_사업운영계획_요약.txt",
+        title: "[붙임1] 2027년 첨단산업 인재양성 부트캠프(문제해결형) 사업 운영계획",
+        content: `[문서명] [붙임1] 2027년 첨단산업 인재양성 부트캠프(문제해결형) 사업 운영계획
+
+1. 사업 규모 및 기간
+- 지원 기간: 1년 ('27. 3. ~ '28. 2.)
+- 지원 규모: 총 100개 사업단, 총 1,400억 원(사업관리비 포함)
+- 운영 규모: 연간 5,000팀 이상 (사업단당 50팀 이상, 팀당 4~6인)
+
+2. 학기별 운영 유형
+- 1학기 대학주도형('27.3.~6.): 대학·기업 공동 발굴, 비교과·교과 운영, 학점인정 권장
+- 2학기 기업·기관주도형('27.9.~12.): 국가문제은행 등록 문제, 15주 정규교과, 학점인정 필수
+
+3. 사업단당 9억 원 세부 배분 (지원항목 간 변경·전용 불가)
+- 대학 교과운영지원금: 5억 원 (사업단 운영·교육과정 지원)
+- 학생팀 프로젝트 활동지원금: 2.5억 원 (팀당 최대 500만 원, 50팀)
+- 현직자 멘토링 지원금: 1억 원 (팀당 최대 200만 원, 50팀)
+- 문제발굴 및 검증비: 0.5억 원 (기업·기관 문제발굴·검증)
+
+4. 대한민국 대학생 문제해결대전 포상 (총 50억 원 규모)
+- 대상: 1억 원(1팀) / 금상: 5,000만 원(10팀) / 은상: 3,000만 원(30팀)
+- 동상: 1,000만 원(50팀) / 장려상: 500만 원(100팀)
+- 지도교수상: 500만 원(200명) / 멘토상: 300만 원(500명)
+
+※ 본 파일은 설명회 핵심 내용을 정리한 안내용 문서입니다.`
+      },
+      form: {
+        filename: "붙임3_문제해결형_부트캠프_사업계획서_양식_핵심가이드.txt",
+        title: "[붙임3] 문제해결형 첨단산업 인재양성 부트캠프 사업계획서 양식",
+        content: `[문서명] [붙임3] 문제해결형 첨단산업 인재양성 부트캠프 사업계획서 양식
+
+1. 필수 포함 항목
+- 사업단 조직도 및 전담 인력 구성
+- 참여기관 협약서(문제 제시·멘토 파견·현장검증 역할)
+- 기관별 업무분장(연합형 대학 간 분담 합의 포함)
+- 교육 인프라 확보계획(공간·장비 공동활용 등)
+
+2. 문제 발굴 및 작성 기준
+- 사업단당 최소 12개 문제 작성 필요
+- 문제 검증 제외 가능성을 고려하여 목표 문제 수의 1.2배 이상 발굴 권장
+- 표준문제기술서 작성 및 대학 자체 검증 후 중앙문제검증위원회(KIAT) 최종 검토
+
+3. 작성 시 유의사항
+- 타 재정지원사업과 중복 지원 불가
+- 문제해결형 내 대학별 1개 사업단만 지원 가능(단독형·연합형 중복 신청 불가)
+- 첨단인재형·실전인재형 부트캠프와 동시 선정 가능(역할 분담 필수)
+
+※ 본 파일은 설명회 핵심 내용을 정리한 안내용 문서입니다.`
+      },
+      standard: {
+        filename: "2027_문제해결형_표준문제기술서_양식_및_예시.txt",
+        title: "표준문제기술서(예시) 양식",
+        content: `[첨단분야 인재양성 부트캠프(문제해결형) 표준문제기술서 양식 및 예시]
+* 본 예시는 참고용이며, 동일 예시의 그대로 제출은 불가합니다.
+
+1. 기본정보
+(1) 문제 개요: 문제명, 주요 키워드, 문제분야, 관련 전공, 요구역량, 문제속성, 후속실증 필요성, 실증대상·방법, 유의사항
+(2) 출제자·지원자 정보: 성명, 소속기관, 직위, 관련경력, 기관유형, 이메일·연락처, 참여범위, 출제자 지원사항(최소 1개 이상 필수)
+
+2. 세부내용
+(1) 문제 현황: 문제현상(1-1), 발생배경 및 원인(1-2), 문제영향 및 중요성(1-3), 대응현황 및 한계(1-4), 객관적 증거(1-5)
+(2) 문제 정의: 핵심문제(2-1), 주요 이해관계자(2-2), 복합요소(2-3), 제외사항(2-4)
+(3) 문제 해결: 최종목표·세부지표·현재수준·목표수준·측정방법·수행 전제(3-1)
+
+3. 유의사항
+- 보안·기밀, 개인정보 비식별 처리, 지식재산권 사전 협의, 안전·윤리, 법·제도 확인
+
+4. 실증 사항(필요시 작성)
+- 실증 필요성(4-1), 실증내용(4-2), 필요자원 및 조건(4-3)
+
+[수록 예시 목록]
+- 예시 1: 반도체 중소기업 신입 엔지니어의 초기 현장 적응 지연
+- 예시 2: ADC 연구인프라의 기업 간 공동활용 및 운영 지속가능성 확보
+- 예시 3: 반도체 웨이퍼 미세결함 검출 AI 검사체계 개선
+- 예시 4: 지역 관광객 체류시간 확대 및 생활권 상생 정책 설계
+
+※ 본 파일은 설명회 핵심 내용을 정리한 안내용 문서입니다.`
+      }
+    };
+
+    // 슬라이드 7장 데이터
+    const SLIDES = [
+      {
+        label: "1. 표지",
+        cover: true,
+        html: `
+          <div class="slide-eyebrow">2027년 사업 계획 : 부트캠프·특성화 사업 통합 설명회</div>
+          <h3 class="slide-heading">2027 첨단인재 부트캠프<br/>문제해결형 설명회</h3>
+          <p style="color:#cbd5e1; font-size:1.05rem; margin-bottom:24px;">현장의 문제를 대학생의 첫 경력으로, 대학생의 역량을 현장의 성과로</p>
+          <div style="font-size:0.9rem; color:#99f6e4; font-weight:700;">2026. 12. &nbsp;|&nbsp; 교육부 · 한국산업기술진흥원(KIAT)</div>
+        `
+      },
+      {
+        label: "2. 추진 배경",
+        cover: false,
+        html: `
+          <div class="slide-eyebrow">I. 사업 개요 및 추진전략</div>
+          <h3 class="slide-heading">추진 배경</h3>
+          <div class="slide-grid-3">
+            <div class="slide-box">
+              <h4>01 현장 문제해결 수요 확대</h4>
+              <p>기업·지자체·공공기관의 AI 기반 현장 문제해결 수요가 빠르게 증가하고 있습니다.</p>
+            </div>
+            <div class="slide-box">
+              <h4>02 대학생 실무경험 부족</h4>
+              <p>대학 내 학습을 실제 현장 실무역량으로 전환할 수 있는 집중 프로젝트 기회가 제한적입니다.</p>
+            </div>
+            <div class="slide-box">
+              <h4>03 AI 역량의 현장 적용</h4>
+              <p>AI 도구 활용은 확산되고 있으나, 실제 문제를 정의하고 검증하는 경험은 부족합니다.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: "3. 추진 방향",
+        cover: false,
+        html: `
+          <div class="slide-eyebrow">I. 사업 개요 및 추진전략</div>
+          <h3 class="slide-heading">추진 방향 및 3대 세부 전략</h3>
+          <div class="slide-grid-3" style="margin-bottom:16px;">
+            <div class="slide-box" style="border-top:3px solid var(--navy);">
+              <h4>개방형 프로젝트</h4>
+              <p>전공에 제한 없이 모든 대학생이 참여</p>
+            </div>
+            <div class="slide-box" style="border-top:3px solid var(--teal);">
+              <h4>실전형 프로젝트</h4>
+              <p>기업·지자체·공공기관의 실제 애로 해결</p>
+            </div>
+            <div class="slide-box" style="border-top:3px solid var(--navy);">
+              <h4>학생 주도형 프로젝트</h4>
+              <p>대학생이 AI 기반으로 직접 기획·실행</p>
+            </div>
+          </div>
+          <div class="slide-box">
+            <h4>3대 세부 전략</h4>
+            <p>① 현장 문제 발굴 및 대학 연계(국가문제은행·AI 매칭) &nbsp;|&nbsp; ② AI 활용 문제해결 및 후속 실증 지원 &nbsp;|&nbsp; ③ 문제해결대전·학점 인정·취창업 연계</p>
+          </div>
+        `
+      },
+      {
+        label: "4. 예산 구조",
+        cover: false,
+        html: `
+          <div class="slide-eyebrow">I. 사업 개요 및 추진전략</div>
+          <h3 class="slide-heading">사업 개요 및 사업단당 9억 원 예산 구조</h3>
+          <div class="budget-bar-wrap">
+            <div class="budget-bar">
+              <div class="budget-seg" style="width:55.56%; background:#0f2544;">교과운영 5억 (55.6%)</div>
+              <div class="budget-seg" style="width:27.78%; background:#0d9488;">학생팀 2.5억 (27.8%)</div>
+              <div class="budget-seg" style="width:11.11%; background:#0284c7;">멘토링 1억</div>
+              <div class="budget-seg" style="width:5.55%; background:#64748b;">0.5억</div>
+            </div>
+          </div>
+          <div class="budget-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#0f2544;"></span><strong>대학 교과운영지원금</strong><br>5억 원 (운영·교육과정)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#0d9488;"></span><strong>학생팀 활동지원금</strong><br>2.5억 원 (팀당 최대 500만 원)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#0284c7;"></span><strong>현직자 멘토링</strong><br>1억 원 (팀당 최대 200만 원)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#64748b;"></span><strong>문제발굴·검증비</strong><br>0.5억 원 (전용 불가)</div>
+          </div>
+        `
+      },
+      {
+        label: "5. 운영 방식",
+        cover: false,
+        html: `
+          <div class="slide-eyebrow">II. 2027년 사업 추진내용</div>
+          <h3 class="slide-heading">운영 방식(예) - 15주 프로젝트 단계</h3>
+          <div class="slide-grid-4" style="margin-bottom:16px;">
+            <div class="slide-box"><div class="timeline-date">1~3주차</div><h4>문제 정의</h4><p>현장 관찰·인터뷰 및 원인 진단</p></div>
+            <div class="slide-box"><div class="timeline-date">4~7주차</div><h4>해결안 설계</h4><p>가설 설정·대안 도출·설계</p></div>
+            <div class="slide-box"><div class="timeline-date">8~12주차</div><h4>현장 검증</h4><p>시제품 제작·사용자 검증</p></div>
+            <div class="slide-box"><div class="timeline-date">13~15주차</div><h4>개선·발표</h4><p>반복 개선 및 최종 발표</p></div>
+          </div>
+          <div class="slide-box">
+            <h4>분야별 문제 예시</h4>
+            <p>(인문사회) AI VOC 캠퍼스 개선 서비스 &nbsp;·&nbsp; (자연과학) 공공주택 열환경 개선 추천 &nbsp;·&nbsp; (예체능) 박물관 초개인화 큐레이션 &nbsp;·&nbsp; (의학) 응급실 과밀화 분석 &nbsp;·&nbsp; (공학) 반도체 공정 예지보전</p>
+          </div>
+        `
+      },
+      {
+        label: "6. 대학 역할",
+        cover: false,
+        html: `
+          <div class="slide-eyebrow">II. 2027년 사업 추진내용</div>
+          <h3 class="slide-heading">대학의 역할 및 추진 내용</h3>
+          <div class="slide-grid-4">
+            <div class="slide-box"><h4>01 추진체계 구축</h4><p>단독형/연합형 선택, 주관·참여대학 협약 및 전담조직 구성</p></div>
+            <div class="slide-box"><h4>02 문제발굴·검증</h4><p>사업계획서 최소 12개 문제 작성, 자체 검증 후 중앙 검토</p></div>
+            <div class="slide-box"><h4>03 팀 구성·매칭</h4><p>팀당 4~6인 모집, 지도교수·현직자·대학원생 멘토 매칭</p></div>
+            <div class="slide-box"><h4>04 학사제도 개선</h4><p>정규 교과목 편성 등 학점인정 체계 마련 및 성과 인증</p></div>
+          </div>
+        `
+      },
+      {
+        label: "7. 추진 일정",
+        cover: false,
+        html: `
+          <div class="slide-eyebrow">V. 향후 추진 일정(안)</div>
+          <h3 class="slide-heading">향후 추진 일정</h3>
+          <div class="timeline">
+            <div class="timeline-step">
+              <div class="timeline-date">'26.12.17 ~ 12.24</div>
+              <h4>가신청 접수</h4>
+              <p style="font-size:0.84rem; color:#475569;">12월 24일 15:00 마감<br>사업 공고 및 수요조사</p>
+            </div>
+            <div class="timeline-step navy-top">
+              <div class="timeline-date">'27.1.6 ~ 1.11</div>
+              <h4>본신청 접수</h4>
+              <p style="font-size:0.84rem; color:#475569;">1월 11일 15:00 마감<br>K-pass 사업계획서 접수</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-date">'27.2월 중</div>
+              <h4>평가 및 선정</h4>
+              <p style="font-size:0.84rem; color:#475569;">서면 검토 및 발표평가<br>총 100개 사업단 확정</p>
+            </div>
+            <div class="timeline-step navy-top">
+              <div class="timeline-date">'27.3월 ~ '28.2월</div>
+              <h4>1·2학기 운영</h4>
+              <p style="font-size:0.84rem; color:#475569;">1학기 대학주도형 · 2학기 기업/기관주도형 · 문제해결대전</p>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+    let activeModalKey = null;
+
+    // 메인 탭 전환
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + target).classList.add("active");
+      });
+    });
+
+    // 표준문제기술서 서브 탭 전환
+    document.querySelectorAll(".sub-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-subtab");
+        document.querySelectorAll(".sub-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".sub-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("sub-" + target).classList.add("active");
+      });
+    });
+
+    // .txt Blob 다운로드
+    function downloadDoc(key) {
+      const doc = DOCS[key];
+      if (!doc) return;
+      const blob = new Blob([doc.content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = doc.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("다운로드가 시작되었습니다: " + doc.filename);
+    }
+
+    // 모달 열기/닫기
+    function openModal(key) {
+      const doc = DOCS[key];
+      if (!doc) return;
+      activeModalKey = key;
+      document.getElementById("modal-title").textContent = doc.title;
+      document.getElementById("modal-body").textContent = doc.content;
+      document.getElementById("doc-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("doc-modal").classList.remove("open");
+      activeModalKey = null;
+    }
+
+    document.getElementById("modal-download-btn").addEventListener("click", () => {
+      if (activeModalKey) downloadDoc(activeModalKey);
+    });
+
+    document.getElementById("doc-modal").addEventListener("click", (e) => {
+      if (e.target.id === "doc-modal") closeModal();
+    });
+
+    // URL 복사 (document.execCommand 사용 - iFrame 호환)
+    function copyVideoUrl() {
+      const urlText = document.getElementById("yt-url-text").textContent.trim();
+      const temp = document.createElement("textarea");
+      temp.value = urlText;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("YouTube 영상 URL이 복사되었습니다.");
+      } catch (err) {
+        showToast("URL 복사에 실패했습니다. 직접 선택해 복사해 주세요.");
+      }
+      document.body.removeChild(temp);
+    }
+
+    // 슬라이드 렌더링
+    function renderSlide() {
+      const slide = SLIDES[currentSlide];
+      const stage = document.getElementById("slide-stage");
+      stage.className = "slide-stage" + (slide.cover ? " cover" : "");
+      stage.innerHTML = slide.html;
+
+      document.getElementById("slide-counter").textContent = `${currentSlide + 1} / ${SLIDES.length}`;
+      document.getElementById("btn-prev").disabled = currentSlide === 0;
+      document.getElementById("btn-next").disabled = currentSlide === SLIDES.length - 1;
+
+      const toc = document.getElementById("slide-toc");
+      toc.innerHTML = SLIDES.map((s, idx) =>
+        `<button type="button" class="toc-btn ${idx === currentSlide ? "active" : ""}" onclick="goToSlide(${idx})">${s.label}</button>`
+      ).join("");
+    }
+
+    function changeSlide(delta) {
+      const next = currentSlide + delta;
+      if (next >= 0 && next < SLIDES.length) {
+        currentSlide = next;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      renderSlide();
+    }
+
+    // 토스트 알림
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // 초기화
+    renderSlide();
+  </script>
+</body>
+</html>

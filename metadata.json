@@ -1,0 +1,6 @@
+{
+  "name": "2027 첨단인재 부트캠프 문제해결형 설명회 포털",
+  "description": "교육부·한국산업기술진흥원(KIAT) 2027년 첨단산업 인재양성 부트캠프(문제해결형) 사업 공고, 표준문제기술서 양식 및 예시, 설명회 영상과 핵심 슬라이드 안내 포털",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
