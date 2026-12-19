@@ -171,7 +171,7 @@ export default function App() {
               <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             </a>
             <p className="text-slate-400">
-              KIAT 사업 문서 3종 및 표준문제기술서 예시 7종은 공식 PDF 원본으로 제공됩니다.
+              KIAT 사업 문서 3종, 표준문제기술서 예시 7종 및 설명회 발표자료(15쪽)가 공식 PDF 원본으로 제공됩니다.
             </p>
           </div>
         </div>

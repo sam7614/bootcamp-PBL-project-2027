@@ -72,6 +72,12 @@ export interface ChecklistItem {
 export const YOUTUBE_URL = 'https://www.youtube.com/watch?v=e8aCiiWaUZY';
 export const KIAT_NOTICE_PAGE_URL =
   'https://www.kiat.or.kr/front/board/boardContentsView.do?board_id=90&contents_id=d7056d94135f46d6b10ce798d34e256f&MenuId=b159c9dac684471b87256f1e25404f5e';
+export const BRIEFING_SLIDES_PDF = {
+  fileUrl: '/assets/aistudio/__________________d73ed661.pdf',
+  filename:
+    '2027년 첨단산업 인재양성 부트캠프(문제해결형) 통합 설명회 발표자료(15p).pdf',
+  pageCount: 15,
+};
 
 export const HERO_KPIS: KpiItem[] = [
   {
@@ -718,11 +724,19 @@ export const SUBMISSION_CHECKLIST: ChecklistItem[] = [
 ];
 
 export const SLIDE_TOC_LABELS = [
-  '1. 표지',
-  '2. 추진 배경',
-  '3. 추진 방향',
-  '4. 예산 구조',
-  '5. 운영 방식',
-  '6. 대학 역할',
-  '7. 추진 일정',
+  '01. 표지',
+  '02. 추진 배경',
+  '03. 추진 방향·전략',
+  '04. 사업 개요',
+  '05. 사업단별 지원',
+  '06. 학기별 운영계획',
+  '07. 운영 방식(예)',
+  '08. 대학의 역할',
+  '09. 대학별 추진 ①',
+  '10. 대학별 추진 ②',
+  '11. 대학별 추진 ③~⑤',
+  '12. 선정평가 계획',
+  '13. 선정 평가 지표',
+  '14. 작성 시 유의사항',
+  '15. 사업 추진일정',
 ];
