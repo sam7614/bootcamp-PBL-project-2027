@@ -33,7 +33,7 @@ export function HeroSection({ onJumpToTab }: HeroSectionProps) {
       <div className="relative max-w-[1180px] mx-auto px-5 pt-7 pb-12 sm:pt-8 sm:pb-14">
         <div className="mb-7 pb-4 border-b border-white/12 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm sm:text-base font-extrabold tracking-tight text-white">
-            PNU AI융합교육원
+            부산대학교 AI융합교육원
           </p>
           <a
             href={KIAT_NOTICE_PAGE_URL}
